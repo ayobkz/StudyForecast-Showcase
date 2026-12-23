@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>StudyForecast · Demo Mode</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f7;color:#161b24;font:15px/1.53 system-ui,sans-serif}button,select,input{font:inherit}button,select{cursor:pointer}button{color:#244aca;background:white;border:1px solid #ccd5e6;font-weight:600;border-radius:6px;padding:10px 16px;min-height:43px}button:hover,button[aria-pressed=true]{background:#ecf1ff;border-color:#264ee2}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #efa137;outline-offset:3px}.primary{background:#224fe5;color:#fff;border-color:transparent}.primary:hover{background:#143dbf}header{background:#12161e;color:#fff}header>div,nav,.row,.actions,.split{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.split,header>div{justify-content:space-between}header>div{margin:auto;max-width:1280px;padding:18px 4%}.brand{font:600 23px Georgia,serif;border-left:4px solid #7699ff;padding-left:12px}.brand small,.tag,.kicker,dt{font:600 11px/1.5 monospace;letter-spacing:.085em;text-transform:uppercase}.brand small{display:block;color:#bacaff;margin-top:4px}header button{background:none;border-color:#414d61;color:#dbe4f8;font-size:14px}nav{gap:4px}header button:hover,header button[aria-pressed=true]{color:white;background:#323e54;border-color:#8598bc}.tag{color:#1641c3;background:#e5ecff;padding:6px 10px;border-radius:4px;display:inline-block}.kicker{color:#284ecf}main{max-width:1130px;padding:36px 32px;margin:auto}.intro{margin-bottom:24px}.intro p{margin:0}h1,h2,h3,.num{font-family:Georgia,serif;font-weight:500;line-height:1.14;margin:0}h1{font-size:clamp(31px,5vw,48px);margin:7px 0}h2{font-size:26px;margin:5px 0 12px}h3{font-size:21px;margin:16px 0 10px}p{margin:8px 0 16px}small,.muted,dt,footer{color:#556173}small{font-size:13px}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}.stack{display:grid;gap:18px;min-width:0}article{min-width:0;padding:24px;background:#fff;border:1px solid #dce2eb;border-radius:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 18px;border:1px solid #dce2eb;border-radius:10px;background:white}.stats>div{padding:18px 24px}.stats>div+div{border-left:1px solid #dce2eb}dd{margin:5px 0 0}.num{font-size:34px}.num small{font:15px system-ui;color:#657082}.chart{width:100%;display:block;margin-top:10px}.chart text{font:12px system-ui;fill:#506075}.note{background:#edf2ff;border-left:3px solid #2854e5;padding:12px 16px;margin:16px 0}.gold{background:#fff3df;color:#844807}.green{background:#e3f5eb;color:#136343}.actions{margin-top:18px}ul{padding:0;list-style:none}li{padding:11px 0;border-bottom:1px solid #e3e7ed}.meter{height:7px;background:#edf0f6;border-radius:6px;margin-top:6px;overflow:hidden}.meter div{height:100%;background:#3156db}footer{font-size:13px;border-top:1px solid #cbd3df;padding:16px 0;margin-top:24px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#191f2b;color:#d7e8ff;padding:18px;border-radius:7px;font:14px/1.65 monospace}select,input{max-width:100%;border:1px solid #96a7bf;padding:9px;background:white;border-radius:5px;color:#16213a}label{display:block;margin:14px 0 6px;font-weight:600}.roster button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;gap:8px;margin-top:9px}.roster button span{font-size:13px}.roster button[aria-pressed=true]{box-shadow:inset 3px 0 #244aca}.subnav{border-bottom:1px solid #cbd3df;margin-bottom:20px;gap:16px}.subnav button{background:none;border:0;border-bottom:3px solid transparent;color:#536072;border-radius:0;padding:10px 0}.subnav button[aria-pressed=true]{color:#1a46cf;border-bottom-color:#2453dc}button:disabled{cursor:default;opacity:.6}.sr{position:absolute;left:-9999px}.summary{font-weight:600;color:#1b48d3}strong{font-weight:620}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:24px 16px}article{padding:18px}.stats>div{padding:13px}.stats{grid-template-columns:1fr}.stats>div+div{border-left:0;border-top:1px solid #e2e7ef}.stats>div{display:flex;align-items:center;justify-content:space-between;gap:6px}.num{font-size:26px;white-space:nowrap}header>div{padding:15px 16px}header nav{order:3;width:100%}header nav button{flex:1}header button{padding:8px 10px}.actions button{flex:auto}.brand{font-size:20px}.row{gap:6px}.tag{font-size:10px}.subnav{gap:14px}h2{font-size:24px}.subnav button{font-size:14px}}
+</style></head><body><div id="app"></div><div id="live" class="sr" role="status"></div>
+<script>
+'use strict';
+const app=document.getElementById('app'), live=document.getElementById('live')
+let ru=false,teacher=false,tab=0,choice=0,version=1,state='pending',grade=null,sel=0,filter=false,log=[]
+const tr=(a,b)=>ru?b:a
+const btn=(id,label,act,kind='')=>'<button class="'+kind+'" data-id="'+id+'" '+(act==null?'':'aria-pressed="'+act+'"')+'>'+label+'</button>'
+const action=(id,label)=>btn(id,label,null,'primary')
+const tag=(s,c='')=>'<span class="tag '+c+'">'+s+'</span>'
+const box=(label,title,body)=>'<article><div class="kicker">'+label+'</div><h2>'+title+'</h2>'+body+'</article>'
+const metric=(k,v)=>'<div><dt>'+k+'</dt><dd class="num">'+v+'</dd></div>'
+const msg=s=>'<div class="note">'+s+'</div>'
+const chart=values=>{
+ let points=values.map((v,i)=>[46+i*60,168-(v-40)*2.3])
+ return '<svg class="chart" viewBox="0 0 500 210" role="img" aria-label="'+tr('Weekly grades','Оценки за недели')+' '+values.join(', ')+'">'+[40,60,80,100].map(v=>'<path d="M32 '+(168-(v-40)*2.3)+'h455" stroke="#e2e7ef"/><text x="1" y="'+(172-(v-40)*2.3)+'">'+v+'</text>').join('')+'<polyline fill="none" stroke="#234fde" stroke-width="3" points="'+points.map(p=>p.join(',')).join(' ')+'"/>'+points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#2450e4" stroke="white" stroke-width="2"/><text text-anchor="middle" x="'+x+'" y="'+(y-10)+'">'+values[i]+'</text><text x="'+x+'" y="194" text-anchor="middle">'+(i+1)+'</text>').join('')+'</svg>'
+}
+const roster=[[58,61,73,70,77,81,76,88],[82,77,74,68,61,63,58,54],[76,83,78,86,90,84,91,89],[72,71,65,64,55,49,53,52]]
+const band=i=>[tr('Watch','Наблюдать'),tr('Priority','Приоритет'),tr('Stable','Стабильно'),tr('Priority','Приоритет')][i]
+const id=i=>tr('Student ','Студент ')+'0'+(i+1)
+const skills=i=>'<ul>'+[tr('Filtering','Фильтрация'),tr('Aggregation','Агрегация'),tr('Table joins','Соединение таблиц')].map((n,j)=>{let v=[[7,6,4],[6,4,2],[8,7,7],[4,5,2]][i][j];return '<li><div class="split"><span>'+n+'</span><strong>'+v+' / 8</strong></div><div class="meter"><div style="width:'+v*12.5+'%"></div></div></li>'}).join('')+'</ul><small>'+tr('Checks passed out of eight observed examples per skill.','Пройденные проверки из восьми наблюдаемых примеров по каждому навыку.')+'</small>'
+function view(){
+ document.documentElement.lang=ru?'ru':'en'
+ const learner=tr('Student','Студент'), instructor=tr('Instructor','Преподаватель'), status=state==='pending'?tr('Awaiting review','На проверке'):state==='returned'?tr('Revise','На доработке'):tr('Graded','Оценено')
+ const weak=choice===0,mark=weak?75:100
+ const heading=tr('Keep every course','Сохранить все курсы')
+ const task=tr('List courses and count registrations. Include courses with zero registrations.','Покажите курсы и число регистраций. Сохраните курсы без регистраций.')
+ const query='<pre>SELECT c.title, COUNT(r.id)\nFROM courses c\n'+(weak?'JOIN':'LEFT JOIN')+' registrations r\n  ON c.id = r.course_id\nGROUP BY c.id, c.title</pre>'
+ const evidence='<ul><li>✓ '+tr('Count registrations per course','Счётчик регистраций для каждого курса')+'</li><li>'+(weak?'× ':'✓ ')+tr('Include the empty course','Курс без регистраций присутствует')+'</li></ul>'
+ const tip=tr('Template guidance · No live AI','Шаблонная подсказка · Без вызова ИИ')
+ const hint=weak?tr('Try a course with no matching row. Which side of the join must be preserved?','Возьмите курс без совпадений. Какую сторону соединения нужно сохранить?'):tr('The empty course is present. Check that its count is zero.','Пустой курс присутствует. Убедитесь, что его счётчик равен нулю.')
+ const history=log.length?'<h3>'+tr('Review history','История решений')+'</h3>'+log.map(([v,g])=>'<div>v'+v+' · '+(g==null?tr('Returned for revision','Возвращено на доработку'):g+' / 100')+'</div>').join(''):''
+ let i=teacher?sel:0
+ let tabs=teacher?[tr('Group','Группа'),tr('Review','Проверка')]:[tr('My progress','Мои результаты'),tr('Assignment','Задание')]
+ let out='<header><div><div class="brand">StudyForecast<small>Demo Mode</small></div><nav>'+btn('student',learner,!teacher)+btn('teacher',instructor,teacher)+'</nav><div class="row">'+btn('lang',ru?'EN':'RU')+btn('reset',tr('Reset','Сброс'))+'</div></div></header><main><div class="intro split"><div><div class="kicker">'+tr('Databases · Group 02','Базы данных · Группа 02')+'</div><h1>'+(teacher?tr('Course journal','Журнал группы'):id(0))+'</h1><p class="muted">'+tr('Week 9 · Synthetic semester','Неделя 9 · Синтетический семестр')+'</p></div>'+tag(tr('Simulated checks & forecasts','Имитация проверок и прогнозов'))+'</div><nav class="subnav">'+tabs.map((x,j)=>btn('tab'+j,x,j===tab)).join('')+'</nav>'
+ if(!tab){
+ const trend=box(id(i),tr('Weekly performance','Динамика успеваемости'),'<small>'+tr('Approved marks out of 100 · Weeks 1–8','Утверждённые баллы из 100 · Недели 1–8')+'</small>'+chart(roster[i]))
+ const skill=box(tr('Evidence','Наблюдения'),tr('Skill profile','Профиль навыков'),skills(i))
+ const focus=box(tr('Week 9 · Version ','Неделя 9 · Версия ')+version,heading,tag(status,state==='graded'?'green':'gold')+'<p>'+task+'</p>'+action('open',teacher?tr('Review Student 01','Проверить работу 01'):tr('Open assignment','Открыть задание')))
+ const fleet='<dl class="stats">'+(teacher?metric(tr('Students','Студентов'),4)+metric(tr('Priority cases','Приоритетных'),2)+metric(tr('Pending review','Ожидают решения'),state==='pending'?1:0):metric(tr('Last approved · W8','Последний балл · Н8'),'88 <small>/ 100</small>')+metric(tr('Completed · W1–8','Сдано · Н1–8'),'8 <small>/ 8</small>')+metric(tr('Week 9','Неделя 9'),grade==null?'<small>'+status+'</small>':grade+' <small>/ 100</small>'))+'</dl>'
+ const list=box(tr('Support queue','Кому нужна помощь'),tr('Checkpoint outlook','Прогноз на контроль'),'<div class="row">'+btn('all',tr('All','Все'),!filter)+btn('priority',tr('Priority','Приоритет'),filter)+'</div><div class="roster">'+roster.map((_,j)=>filter&&j%2===0?'':btn('pick'+j,id(j)+tag(band(j),j%2?'gold':j===2?'green':''),j===i)).join('')+'</div><p class="muted">'+tr('Illustrative groups for planning support. No automatic grade changes.','Условные группы для планирования помощи. Оценки автоматически не меняются.')+'</p>')
+ const forecast=box(tr('Simulated checkpoint','Условный прогноз РК'),id(i)+' · '+[74,56,87,51][i]+' / 100',tag(band(i),i%2?'gold':'')+msg([tr('Review joins before the next task.','Повторить соединения перед следующей работой.'),tr('Discuss the recent decline in a short tutorial.','На консультации обсудить снижение баллов.'),tr('Offer an optional extension.','Предложить дополнительное задание.'),tr('Review two recent examples together.','Вместе разобрать два последних примера.')][i])+'<small>'+tr('Fixed example based on the story through week 8. No model is running.','Фиксированный пример на конец 8-й недели. Модель не запускается.')+'</small>')
+ out+=fleet+'<div class="grid"><div class="stack">'+(teacher?forecast+trend+skill:trend+skill)+'</div><div class="stack">'+(teacher?list:'')+focus+(teacher?'':box(tr('Next practice','Следующая практика'),tr('Estimate · 73 / 100','Ориентир · 73 / 100'),tr('Example issued before week 9. The estimate stays fixed after review.','Пример до выдачи работы 9-й недели. После проверки прогноз сохраняется.')+(grade==null?'':msg(tr('Absolute error · ','Абсолютная ошибка · ')+Math.abs(grade-73)))))+'</div></div>'
+ }else{
+ const editable=!teacher&&state==='returned'
+ const left=box(tr('Practice 09 · v','Практика 09 · v')+version,heading,'<p>'+task+'</p>'+tag(status,state==='graded'?'green':'gold')+(editable?'<label for="join">'+tr('Choose a revised example','Выберите вариант исправления')+'</label><select id="join"><option value="0" '+(weak?'selected':'')+'>INNER JOIN</option><option value="1" '+(weak?'':'selected')+'>LEFT JOIN</option></select>':'')+query+'<small>'+tr('Illustrative SQL only. No query is executed.','Учебный SQL. Запрос не выполняется.')+'</small>'+(editable?'<div class="actions">'+action('submit',tr('Resubmit example','Сдать повторно'))+'</div>':'')+history)
+ let right=''
+ if(teacher&&state==='pending')right=box(tr('Simulated check','Имитация проверки'),tr('Suggested score · ','Предложено · ')+mark+'/100',evidence+'<strong>'+tip+'</strong><p>'+hint+'</p><div class="actions">'+action('approve',tr('Approve','Утвердить'))+btn('return',tr('Return for revision','Вернуть на доработку'))+'</div><label for="score">'+tr('Or assign your own mark (0–100)','Или выставьте свой балл (0–100)')+'</label><div class="row"><input type="number" id="score" min="0" max="100" required value="'+mark+'">'+btn('custom',tr('Save mark','Сохранить балл'))+'</div>')
+ else if(teacher)right=box(tr('Decision saved','Решение сохранено'),grade==null?status:grade+' / 100',action('asStudent',tr('View as student','Посмотреть как студент')))
+ else if(state==='pending')right=box(tr('Review in progress','Работа на проверке'),tr('Waiting for a decision','Ожидается решение'),'<p>'+tr('The first example is already submitted. Switch roles to inspect the evidence. Try returning it, then revise the join as a student.','Первый пример уже сдан. Смените роль, изучите результаты и верните работу. Затем исправьте соединение от лица студента.')+'</p>'+action('asTeacher',tr('Review as instructor','Проверить как преподаватель')))
+ else right=box(tip,grade==null?tr('Try again','Попробуйте ещё раз'):tr('Final mark · ','Итог · ')+grade+'/100',(grade==null?'':evidence)+msg(hint)+(grade==null?tr('Select LEFT JOIN in the assignment and resubmit.','Выберите LEFT JOIN в задании и отправьте ещё раз.'):action('back',tr('View progress','К результатам'))))
+ out+='<div class="grid">'+left+right+'</div>'
+ }
+ app.innerHTML=out+'<footer>Demo Mode · '+tr('Synthetic data only. All checks, hints, risk labels and forecasts are scripted. Changes last until reset or reload.','Только синтетические данные. Проверки, подсказки, группы риска и прогнозы заданы сценарием. Изменения действуют до сброса или перезагрузки.')+'</footer></main>'
+}
+app.addEventListener('change',e=>{if(e.target.id==='join'){choice=+e.target.value;view();document.getElementById('join').focus()}})
+app.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return
+ let k=b.dataset.id
+ if(k==='lang')ru=!ru
+ if(k==='reset'){teacher=filter=false;tab=choice=sel=0;state='pending';grade=null;version=1;log=[]}
+ if(['student','teacher','asTeacher','asStudent'].includes(k)){teacher=k==='teacher'||k==='asTeacher';if(k.startsWith('as'))tab=1}
+ if(k.startsWith('tab'))tab=+k.slice(-1)
+ if(k==='open')tab=1
+ if(k==='back')tab=0
+ if(k.startsWith('pick'))sel=+k.slice(-1)
+ if(k==='priority'){filter=true;sel=1}
+ if(k==='all')filter=false
+ if(k==='submit'){version++;state='pending'}
+ if(['approve','return','custom'].includes(k)){
+ let score=document.getElementById('score')
+ if(k==='custom'&&!score.reportValidity())return
+ grade=k==='return'?null:k==='approve'?(choice?100:75):score.valueAsNumber
+ state=grade==null?'returned':'graded';log.push([version,grade])
+ }
+ view();live.textContent=document.querySelector('main').innerText.slice(0,270)
+ if(!['lang','all','priority'].includes(k)&&!k.startsWith('pick'))window.scrollTo(0,0)
+ let target=document.querySelector('[data-id="'+k+'"]');if(target)target.focus({preventScroll:true})
+})
+view()
+</script></body></html>
