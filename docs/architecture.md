@@ -1,19 +1,21 @@
-[StudyForecast](../README.md) · [Research](research.md)
+[StudyForecast](../README.md) · [Исследование](research.md)
 
-# Architecture and trust boundaries
+# Архитектура и границы ответственности
 
-![Evidence moves from assignment to review and forecasting](../assets/diagrams/evidence.png)
+![От задания и решения преподавателя к истории навыков и прогнозу](../assets/diagrams/evidence-ru.png)
 
-| Layer | Responsibility | Boundary |
+| Компонент | Назначение | Ограничение |
 | --- | --- | --- |
-| Web application | Student workspace and instructor journal, rendered in Kazakh | Role and course membership limit access |
-| Assessment | Versioned assignments, submissions and a separate SQL execution process | A result belongs to a specific attempt. Execution failures must remain visible. |
-| Review | Teacher decisions, explanations and correction history | A new submission needs a fresh decision |
-| Learning records | Course, enrolment, observations, grades and distinct assessment outcomes | A shared name or week does not merge courses |
-| Research | Time-bounded estimates, comparison and evaluation | A new observation cannot justify a past forecast retroactively |
+| Веб-приложение | Кабинет студента и журнал преподавателя на казахском языке | Доступ зависит от роли и участия в курсе |
+| Проверка работ | Версии заданий, попытки сдачи и отдельный процесс выполнения SQL | Результат относится к конкретной попытке. Преподаватель должен видеть, если проверка не выполнилась. |
+| Рассмотрение работы | Решения преподавателя, пояснения и история исправлений | Новую версию работы нужно рассмотреть заново |
+| Учебные данные | Курсы, зачисления, наблюдения, оценки и отдельные результаты контрольных работ | Совпадение имён или номеров недель не объединяет данные разных курсов |
+| Исследовательский модуль | Прогнозы на конкретную дату, сравнение и оценка точности | Наблюдения, полученные позднее, нельзя использовать для обоснования прошлого прогноза |
 
-The application uses Python, FastAPI and Jinja for the web layer, SQLite with SQLAlchemy and Alembic for records, and a separate MySQL environment for supported SQL tasks. Research code uses pandas, NumPy and scikit-learn. A configured language model can suggest feedback for review. A template path is available without an external provider.
+Веб-приложение использует Python, FastAPI и Jinja. Данные хранятся в SQLite, с ними работают через SQLAlchemy, а за изменения структуры базы отвечает Alembic. Для поддерживаемых заданий по SQL предусмотрено отдельное окружение MySQL. В исследовательской части используются pandas, NumPy и scikit-learn.
 
-## Portfolio boundary
+Если подключена языковая модель, она может предложить пояснение для проверки преподавателем. Без внешнего сервиса доступны шаблонные подсказки.
 
-The offline demonstration has its own HTML, CSS and JavaScript. It holds a small fictional group in memory. It does not evaluate submitted code, run a model, call a service, collect analytics or save a grade to a server. Reloading discards decisions. The application screenshots were captured separately in a browser using synthetic records.
+## Что входит в демонстрацию
+
+Автономное демо написано отдельно на HTML, CSS и JavaScript. Данные небольшой вымышленной группы хранятся в памяти браузера. Демо не исполняет код учащихся, не запускает модели, не обращается к сервисам, не собирает статистику использования и не сохраняет оценки на сервере. При перезагрузке решения сбрасываются. Снимки исследовательского приложения сделаны отдельно в браузере на синтетических данных.

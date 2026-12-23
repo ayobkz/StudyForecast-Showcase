@@ -1,25 +1,29 @@
-[StudyForecast](../README.md) · [Product measures](product-overview.md)
+[StudyForecast](../README.md) · [Показатели продукта](product-overview.md)
 
-# Research note | What did the evidence support?
+# Что показали эксперименты
 
-The local research question concerns **numeric checkpoint scores**. A practice estimate concerns a different event. A separate exploratory study of public course completion addressed a binary outcome. Their metrics should never be pooled.
+Основное исследование посвящено **баллам за рубежные контроли**. Прогноз следующей практики относится к другому событию. В отдельном поисковом исследовании на открытых данных изучали, успешно ли студент завершит курс. У этих трёх задач разные цели, поэтому их показатели нельзя объединять.
 
-## Evidence from completed work
+## Результаты проведённых проверок
 
-| Question | Evidence and finding | Decision or limit |
+| Вопрос | Наблюдение | Вывод и ограничения |
 | --- | --- | --- |
-| Can weekly evidence support checkpoint estimation? | In a recorded comparison on **25 synthetic learners**, the weekly model had mean absolute errors of **6.73** and **5.93** points at the two primary checkpoint horizons. Each learner was held out in turn. | Synthetic targets reflect assumptions in the generator. These errors do not estimate performance in a real class. |
-| Do extra skill and trajectory variables help? | The comparison did not resolve a consistent improvement over the weekly model. Exploratory intervals for the paired differences included zero. A simple recalibrated reference was competitive at the first checkpoint. | Retain the simpler option for the card. Keep skills available to explain learning needs. Validate against strong baselines on later cohorts. |
-| Can a checker miss a plausible wrong answer? | A recorded technical exercise accepted nine valid examples. An initial fixture missed three of twelve executable defects. A second fixture caught those three. Three early execution failures were considered separately. | Broader test cases matter. This small constructed set cannot establish a real-world detection rate. |
-| Are language-model explanations ready to grade? | A preliminary run on 80 synthetic submissions reduced unsupported labels under constraints, but matching the intended diagnostic codes remained weak. Only 36 distinct programs qualified for the main code comparison. | Keep explanations advisory. The run had exclusions and procedural limitations. No provider is called here. |
-| Does better ranking imply reliable probabilities? | In the separate Open University Learning Analytics Dataset study, the later snapshot improved ranking over a constant reference but worsened the Brier score. | Ranking and calibration need separate checks. These historical course-completion findings say nothing about local checkpoint accuracy. |
+| Помогают ли еженедельные работы оценить будущий балл? | На **25 синтетических профилях** средняя абсолютная ошибка модели по недельным данным составила **6,73** и **5,93** балла на двух основных контрольных срезах. Каждый профиль по очереди исключали из обучения и использовали для проверки. | Синтетические результаты отражают допущения генератора. По этим ошибкам нельзя оценить точность в реальной группе. |
+| Помогают ли дополнительные сведения о навыках и их динамике? | Устойчивого улучшения по сравнению с недельной моделью не выявили. Интервалы для попарных различий в дополнительном анализе включали ноль. Для первого контроля простой ориентир после калибровки показал сопоставимый результат. | Для карточки прогноза выбрали более простую модель. Навыки полезны для разбора трудностей. На следующих потоках модели нужно сравнить с сильными базовыми вариантами. |
+| Может ли проверка пропустить правдоподобное ошибочное решение? | В техническом эксперименте система приняла девять верных примеров. Исходный набор данных пропустил три из двенадцати дефектов в решениях, которые удалось выполнить. Дополнительный набор обнаружил все три. Ещё три ранних сбоя выполнения рассматривали отдельно. | Важно проверять граничные случаи. По небольшой искусственной выборке нельзя определить долю ошибок, которые система выявит в реальных работах. |
+| Достаточно ли объяснений языковой модели для оценивания? | В предварительном эксперименте на 80 синтетических работах ограничения сократили число необоснованных меток. Совпадение с ожидаемыми кодами ошибок осталось слабым. В основное сравнение кодов вошли только 36 уникальных программ. | Подсказки требуют проверки преподавателем. У эксперимента были исключения и ограничения процедуры. В демонстрации внешняя модель не используется. |
+| Означает ли более точное ранжирование надёжные вероятности? | В отдельном исследовании на открытых данных Открытого университета (OULAD) на позднем срезе модель лучше ранжировала результаты по сравнению с постоянным ориентиром, но показатель Брайера ухудшился. | Ранжирование и калибровку нужно оценивать отдельно. Результаты исследования завершения курса не определяют точность прогноза местных рубежных контролей. |
 
-These are summaries of recorded studies. The portfolio does not distribute the datasets, prompts, trained models or research implementation. The interactive pages use separate fictional values.
+Здесь кратко изложены результаты проведённых исследований. Наборы данных, инструкции для языковых моделей, обученные модели и исследовательская реализация не публикуются. Для интерактивной демонстрации подготовлены отдельные вымышленные значения.
 
-## How to read the metrics
+## Как читать показатели
 
-Mean absolute error (MAE) measures the average distance between a frozen prediction and its matching outcome in grade points. A prediction of 73 followed by an approved result of 80 contributes 7 points of error. Missing outcomes contribute no error term and need a separate count. A lower Brier score indicates better squared probability error for a binary outcome.
+Средняя абсолютная ошибка (MAE) показывает, на сколько баллов заранее зафиксированный прогноз в среднем расходится с фактическим результатом. Если прогноз равен 73, а преподаватель утвердил 80, ошибка для этой пары равна 7 баллам. Отсутствующие результаты считают отдельно. В расчёт ошибки они не входят.
 
-## What a pilot must establish
+Для исхода с двумя возможными значениями показатель Брайера измеряет среднюю квадратическую ошибку прогнозируемой вероятности. Чем он меньше, тем лучше.
 
-Agree on the target and observation time before collecting data. Obtain permission and minimise student data. Check the calendar and late grades. Compare with a credible reference on a later cohort. Report coverage, missing outcomes, uncertainty and subgroup performance where counts permit. Test whether instructors act on the information and whether students benefit. A risk indicator alone is insufficient grounds for a grading decision.
+## Что предстоит проверить в пилоте
+
+До сбора данных нужно согласовать целевой результат и момент наблюдения, получить разрешения и ограничить объём персональных данных. Затем проверить календарь и порядок учёта поздних оценок. На следующем потоке стоит сравнить прогноз с обоснованным ориентиром, указать охват, число пропущенных результатов и неопределённость. При достаточном числе наблюдений нужно оценить качество по подгруппам.
+
+Отдельные вопросы — как преподаватели используют прогноз и получают ли студенты пользу. Сам по себе признак риска не даёт оснований для выставления оценки.

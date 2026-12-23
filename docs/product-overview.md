@@ -1,35 +1,35 @@
-[StudyForecast](../README.md) · [Русский](../README.ru.md) · [Walkthrough](user-flows.md)
+[StudyForecast](../README.md) · [Пошаговый сценарий](user-flows.md)
 
-# Product brief | From weekly work to earlier support
+# Как по еженедельным заданиям понять, кому нужна помощь
 
-A lecturer has time for a handful of tutorials before the next assessment. A low mark can mean a topic needs work, a submission is missing, or a check could not run. Each calls for a different response. StudyForecast keeps the distinction visible from the first check to the final review.
+До контрольной преподаватель успеет провести лишь несколько консультаций. За низким баллом может скрываться пробел в знаниях, пропущенная работа или технический сбой. В каждом случае требуется своё действие. StudyForecast сохраняет эти различия от первой проверки до итогового решения.
 
-## Decisions the product supports
+## Какие решения поддерживает система
 
-| Person | Decision | Evidence | Safeguard |
+| Пользователь | Вопрос | На что опереться | Что важно учесть |
 | --- | --- | --- | --- |
-| Student | What should I try again? | Reviewed attempt and feedback | A provisional check cannot silently become the final mark |
-| Instructor | Is the evidence strong enough to grade? | Submission version, checks and reasons | Return or override with a record of the decision |
-| Course lead | Where would a tutorial help? | Skill coverage and repeated errors in the group | Look at observed examples before interpreting a gap |
-| Researcher | Does the forecast add useful information? | A prior estimate and a separately recorded outcome | Keep unavailable outcomes out of error calculations |
+| Студент | Что стоит попробовать ещё раз? | Проверенная попытка и комментарий | Предварительный балл требует подтверждения |
+| Преподаватель | Достаточно ли оснований для оценки? | Версия работы, результаты проверок и пояснения | При возврате работы или изменении оценки решение сохраняется в истории |
+| Руководитель курса | По какой теме нужна консультация? | Охват навыков и повторяющиеся ошибки в группе | Перед выводом о пробеле нужно изучить конкретные примеры |
+| Исследователь | Даёт ли прогноз полезную информацию? | Заранее зафиксированный прогноз и отдельно записанный результат | Если фактический результат неизвестен, ошибку не рассчитывают |
 
-## A product choice
+## Почему заблокированные проверки выделены отдельно
 
-A failed setup can prevent several checks from running. Counting all of them as mistakes makes one problem look like many. Keeping a separate blocked state costs an extra explanation in the interface. It also gives an instructor a reason to investigate the setup before assigning remedial work.
+Из-за сбоя при подготовке задания несколько проверок могут не запуститься. Если засчитать каждую как ошибку, одна проблема превратится в несколько. Отдельный статус приходится объяснять в интерфейсе, зато преподаватель видит, когда стоит сначала выяснить причину сбоя и лишь потом назначать дополнительные упражнения.
 
-## Proposed pilot scorecard
+## Предлагаемые показатели пилота
 
-These are measurement proposals. No usage or impact figure has been measured in a university rollout.
+Это план измерений. Данных о масштабе использования и влиянии системы при внедрении в университете пока нет.
 
-| Measure | Unit and denominator | Decision it informs |
+| Показатель | Как измерять | Для какого решения |
 | --- | --- | --- |
-| Review time | Median and 90th percentile from submission to first teacher decision among decided versions. Report pending count and age separately. | Where is the queue slowing down? |
-| Revision completion | Returned tasks with a subsequent submission within seven days divided by returned tasks with a full seven-day follow-up, once per student and task | Do students know how to respond? |
-| Forecast coverage | Eligible students with an estimate divided by eligible students at the same cutoff | Is a low error hiding many missing forecasts? |
-| Absolute error | Mean distance in points to the official outcome, only for matched observations at the same horizon | Is the estimate more useful than a simple reference? |
+| Время проверки | Медиана и 90-й процентиль времени от сдачи до первого решения преподавателя среди рассмотренных версий. Для остальных отдельно указать количество и время ожидания. | Где накапливается очередь? |
+| Доля доработанных заданий | Число заданий, повторно сданных за семь дней после возврата, разделить на число возвращённых заданий с полными семью днями наблюдения. Каждую пару «студент и задание» считать один раз. | Понимают ли студенты, как исправить работу? |
+| Охват прогнозов | Число студентов, для которых выдан прогноз, разделить на число студентов, соответствующих условиям расчёта на ту же дату. | Не объясняется ли низкая ошибка тем, что многим прогноз не выдан? |
+| Средняя абсолютная ошибка | Среднее абсолютное отклонение в баллах от официального результата по парам «прогноз и факт» при одинаковом сроке до контроля. | Полезнее ли прогноз простого ориентира? |
 
-Inspect missingness by group and week. Compare successive cohorts only with a consistent target and calendar. A change in review time alone cannot establish a learning benefit.
+Пропуски нужно анализировать по группам и неделям. Сравнивать потоки можно при одинаковом определении результата и сопоставимом календаре. Одно лишь сокращение времени проверки не доказывает улучшения обучения.
 
-## Scope
+## Границы прототипа
 
-The prototype connects tasks, evidence, teacher judgement and forecasting. The database course provides concrete checks. Another discipline needs its own validated criteria. Live deployment, broad subject coverage and improved student outcomes remain open questions.
+Прототип связывает задания, наблюдения, решения преподавателя и прогнозирование. На курсе баз данных реализованы конкретные проверки. Для другой дисциплины потребуются свои проверенные критерии. Внедрение, применимость к широкому кругу дисциплин и влияние на успеваемость ещё предстоит оценить.

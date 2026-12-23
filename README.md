@@ -1,135 +1,136 @@
-[English](README.md) · [Русский](README.ru.md)　 |　 [Run the demo](docs/publishing.md) · [Product brief](docs/product-overview.md) · [Research note](docs/research.md)
+[Запуск демо](docs/publishing.md) · [Описание продукта](docs/product-overview.md) · [Исследование](docs/research.md)
 
-# StudyForecast · Prototype showcase
+# StudyForecast · Демонстрация прототипа
 
-**This is a demonstration of the basic StudyForecast prototype developed for a master’s research project.** Explore student and instructor workflows in an interactive, offline simulation with synthetic examples. The demo is for exploring the interface only. It offers no production service, and its forecasts do not establish how accurately future university grades can be predicted. The research application’s source code, backend, models and data remain private.
+**Это демонстрационная версия базового прототипа StudyForecast, разработанного для магистерского исследовательского проекта.** В интерактивной имитации интерфейса можно пройти сценарии студента и преподавателя на синтетических примерах. Демо работает локально и не предоставляет полноценного рабочего сервиса. Точность прогноза будущих оценок в университете не подтверждена. Исходный код исследовательского приложения, серверная часть, модели и данные остаются закрытыми.
 
-**University research project in learning analytics and student performance forecasting**  
-Bekzot Abduvakhapov · Product decisions, research direction and AI-assisted development
+**Университетский исследовательский проект по анализу учебных данных и прогнозированию успеваемости**
 
-![Research · Synthetic data · Offline demo](assets/diagrams/status.png)
+Bekzot Abduvakhapov · Продуктовые решения, научное направление и координация разработки с ИИ-агентами
 
-> A student submits a partially correct solution. Should the instructor return it, award partial credit or investigate a gap in the checks? StudyForecast connects that decision to the student's learning history and the next assessment.
+**Исследование** · **Синтетические данные** · **Автономное демо**
 
-![Instructor journal with weekly marks and a pending decision](assets/screenshots/journal.png)
+> Студент сдал частично верное решение. Вернуть его на доработку, поставить неполный балл или проверить, достаточно ли данных для оценки? StudyForecast связывает решение преподавателя с историей обучения и прогнозом на следующий контроль.
 
-*Research application in Kazakh · Synthetic class · The highlighted week contains one submission awaiting review. Test fixtures supply check results throughout this gallery.*
+![Журнал с оценками по неделям и работой, ожидающей проверки](assets/screenshots/journal.png)
 
-**Try the case in two minutes.** On GitHub, choose **Code → Download ZIP**, extract the archive and open [demo/index.html](demo/index.html) in a browser. Choose **Open assignment → Review as instructor → Return for revision**. Switch back to the student, revise the example and approve it as the instructor. [Full walkthrough](docs/user-flows.md)
+*Интерфейс исследовательского приложения на казахском языке. Группа синтетическая. На выбранной неделе одна работа ожидает решения. Для всех снимков использованы тестовые ответы проверяющего модуля.*
 
-## 01 · Project Overview
+**Сценарий на две минуты.** На странице репозитория откройте меню зелёной кнопки над списком файлов, скачайте ZIP-архив, распакуйте его и откройте [demo/index.html](demo/index.html) в браузере. Выберите **Открыть задание → Проверить как преподаватель → Вернуть на доработку**. Исправьте пример от лица студента и утвердите новую версию как преподаватель. [Подробный сценарий](docs/user-flows.md)
 
-StudyForecast studies how evidence from weekly coursework can help instructors anticipate performance on two university checkpoints. A database course provides a working example. The broader question is when an instructor has enough evidence to offer useful support.
+## 01 · Обзор проекта
 
-## 02 · Problem Statement
+StudyForecast исследует, как по еженедельным работам оценить будущие результаты двух рубежных контролей (РК). Дисциплина «Базы данных» даёт конкретные примеры. Главный вопрос шире — в какой момент у преподавателя достаточно наблюдений, чтобы предложить студенту помощь.
 
-Two students can receive the same mark for different reasons. One may repeat a mistake. The other may have a missing submission or an incomplete check. A gradebook alone makes these cases hard to distinguish, especially before a major assessment.
+## 02 · Проблема
 
-## 03 · Product Vision
+За одинаковыми баллами могут стоять разные ситуации. Один студент повторяет ошибку, другой пропустил работу, а у третьего часть проверок не выполнилась. В обычной ведомости различия легко упустить, особенно накануне контрольной.
 
-Give instructors an early indication of who might need attention, show the work behind it and let them decide how to respond. Give students a concrete next step while there is still time to practise.
+## 03 · Видение продукта
 
-## 04 · Target Audience
+Преподаватель заранее видит, кому может понадобиться помощь, изучает основания и выбирает действие. Студент получает конкретную рекомендацию, пока ещё есть время потренироваться.
 
-| Audience | Decision |
+## 04 · Целевая аудитория
+
+| Пользователь | Какое решение нужно принять |
 | --- | --- |
-| Students | Which requirement did I miss and what can I revise? |
-| Instructors | Which work needs review and which topic warrants a tutorial? |
-| Academic researchers | Does the evidence available today improve a later estimate? |
+| Студент | Какое требование я упустил и что можно исправить? |
+| Преподаватель | Какую работу проверить сейчас и какую тему разобрать с группой? |
+| Исследователь | Помогают ли доступные сегодня наблюдения точнее оценить будущий результат? |
 
-## 05 · My Role & Responsibilities
+## 05 · Моя роль и ответственность
 
-I defined the product concept, turned teaching problems into requirements, designed both user journeys and prioritised development tasks. I coordinated implementation with AI coding agents, reviewed behaviour, checked quality and made product decisions. I also framed the research hypotheses and analysed results.
+Я сформировал концепцию продукта, описал функциональные требования, спроектировал сценарии обеих ролей, ставил задачи и определял приоритеты. Координировал разработку с помощью ИИ-агентов, проверял поведение и качество системы, принимал продуктовые решения. Отвечал за исследовательские гипотезы и анализ результатов.
 
-One decision illustrates the trade-off. I kept skill-level feedback useful for teaching while treating any gain in predictive accuracy as a separate question. The experiment did not justify a more complex forecast.
+Например, я разделил два вопроса. Помогают ли сведения о навыках преподавателю объяснить ошибку? Повышают ли они точность прогноза? Для первого сценария аналитику сохранили. Во втором эксперимент не дал убедительных оснований усложнять модель.
 
-## 06 · Key Features
+## 06 · Основные функции
 
-| Capability | Product status | Portfolio treatment |
+| Возможность | Состояние продукта | Что показано в портфолио |
 | --- | --- | --- |
-| Groups, tasks, submissions and version history | Implemented | Real screens and a short scripted revision |
-| Rubric checks for prepared SQL tasks | Implemented, with a separate execution service | Test responses in screenshots and fixed examples in the demo |
-| Journal, skills and instructor decisions | Implemented | Captures plus interactive review |
-| Next-practice estimate | Historical baseline with an insufficient-history state | Fixed estimate and error after grading |
-| Checkpoint forecasting | Research implementation with data-dependent behaviour | Illustrative values and support categories |
-| Language-model suggestions | Optional, configuration-dependent | Template guidance only |
+| Группы, задания, сдача и история версий | Реализовано | Настоящие экраны и сценарий повторной сдачи |
+| Проверки подготовленных заданий SQL по критериям | Реализованы с отдельной службой исполнения | На снимках тестовые ответы, в демо заранее заданные примеры |
+| Журнал, навыки и решение преподавателя | Реализовано | Снимки и интерактивный разбор |
+| Ориентир на следующую практику | Базовая оценка по истории с учётом нехватки данных | Фиксированный пример и ошибка после выставления балла |
+| Прогноз РК | Исследовательская реализация зависит от доступных данных | Условные значения и группы для планирования помощи |
+| Подсказки языковой модели | Требуют отдельной настройки | Только шаблонный текст |
 
-## 07 · Student Experience
+## 07 · Кабинет студента
 
-The student opens the course, checks prior marks and submits a file for a weekly assignment. The reviewed result belongs to a specific attempt. If the instructor returns it, the student can submit a revision.
+Студент открывает предмет, смотрит предыдущие оценки и сдаёт файл по заданию недели. Результат относится к конкретной попытке. После возврата можно отправить новую версию.
 
-![Student record book in the application](assets/screenshots/student.png)
+![Индивидуальная учебная карта](assets/screenshots/student.png)
 
-## 08 · Instructor Dashboard
+## 08 · Кабинет преподавателя
 
-The instructor can move from a group summary to the weekly journal, inspect skill evidence and open work awaiting review. A blocked check provides no evidence about the dependent skill. This matters when deciding whether to offer extra practice.
+Из сводки группы преподаватель переходит к журналу за неделю, проверяет наблюдения по навыкам и открывает работы, ожидающие решения. Если часть проверок заблокирована, данных для вывода о соответствующем навыке нет. Это важно при назначении дополнительных упражнений.
 
-![Instructor overview of the synthetic group](assets/screenshots/instructor.png)
+![Обзор учебной группы](assets/screenshots/instructor.png)
 
-## 09 · AI & Machine Learning
+## 09 · Искусственный интеллект и машинное обучение
 
-The next-practice baseline summarises earlier approved work. The checkpoint study compares numerical models using evidence available by the forecast date. A separate, optional language-model service can suggest explanations. It cannot assign the official grade. The offline demo uses scripted hints with no live model.
+Для следующей практики используется простой ориентир по ранее утверждённым работам. В исследовании РК сравниваются численные модели на данных, доступных к моменту прогноза. При отдельной настройке языковая модель может предложить объяснение. Полномочий выставлять итоговую оценку у неё нет. В автономном демо подсказки подготовлены заранее.
 
-## 10 · Human-in-the-Loop
+## 10 · Решение остаётся за преподавателем
 
-A teacher can approve a proposed score, return the work or enter a different mark. Earlier decisions remain in the history. Revising an answer calls for a fresh review.
+Преподаватель может утвердить предложенный балл, вернуть работу или поставить свою оценку. История решений сохраняется. Новая версия требует повторного рассмотрения.
 
-![Instructor decision panel](assets/screenshots/decision.png)
+![Форма решения преподавателя](assets/screenshots/decision.png)
 
-## 11 · System Architecture
+## 11 · Архитектура системы
 
 ```mermaid
 flowchart LR
- A[Weekly task] --> B[Submission]
- B --> C[Checks]
- C --> D{Teacher review}
- D -->|Revise| B
- D -->|Confirm| E[Learning record]
- E --> F[Skill history]
- E --> G[Forecast]
+ A[Задание] --> B[Попытка]
+ B --> C[Проверки]
+ C --> D{Преподаватель}
+ D -->|Доработка| B
+ D -->|Решение| E[История обучения]
+ E --> F[Навыки]
+ E --> G[Прогноз]
 ```
 
-[Architecture and component boundaries](docs/architecture.md)
+[Компоненты и границы ответственности](docs/architecture.md)
 
-## 12 · Data Analytics
+## 12 · Аналитика данных
 
-The weekly journal distinguishes an observed zero, missing work and a pending decision. The skill view helps an instructor trace a pattern back to the work that produced it. For a pilot, I would measure review time and revision completion alongside forecast coverage and error. [Definitions and denominators](docs/product-overview.md)
+Журнал различает полученный ноль, отсутствие работы и ожидание решения. Матрица навыков позволяет проследить, за какими наблюдениями стоит повторяющаяся трудность. Для пилота я бы измерял время проверки и долю доработанных заданий вместе с охватом и ошибкой прогнозов. [Определения показателей](docs/product-overview.md)
 
-![Skill matrix with observed and unavailable evidence](assets/screenshots/skills.png)
+![Матрица навыков с результатами и пропусками](assets/screenshots/skills.png)
 
-## 13 · Research & Experiments
+## 13 · Исследования и эксперименты
 
-The research separates numeric checkpoint estimates, the next practice mark and a historical binary course-completion study. The last of these used public learning data and exposed a trade-off between ranking and probability error. A separate synthetic feedback evaluation found that constrained suggestions still needed review.
+Прогноз числовых результатов РК, оценка следующей практики и отдельное историческое исследование завершения открытого курса решают разные задачи. В исследовании на открытых данных улучшение качества ранжирования сопровождалось ростом ошибки вероятностей. Отдельный эксперимент с синтетическими решениями показал, что даже ограниченные правилами подсказки языковой модели требуют проверки.
 
-## 14 · Results & Limitations
+## 14 · Результаты и ограничения
 
-| Recorded evidence | Product implication |
+| Результат проведённого исследования | Вывод для продукта |
 | --- | --- |
-| The weekly model's mean absolute error was **6.73** and **5.93** points at two checkpoint horizons in a study of **25 synthetic learners**. | Keep a simple model as a reference. Extra skill and trajectory features showed no conclusive advantage. |
-| Three of twelve executable defects escaped an initial technical fixture. A second fixture caught those cases. | Check edge cases before accepting an answer. The sample cannot support a general detection rate. |
+| На **25 синтетических профилях** средняя абсолютная ошибка модели по недельным данным составила **6,73** и **5,93** балла для двух контрольных срезов. | Сохранить простую модель как ориентир. Убедительного преимущества дополнительных признаков навыков и динамики не выявлено. |
+| Первый набор проверочных данных пропустил три из двенадцати исполнимых дефектов. Дополнительный набор выявил все три. | Проверять граничные случаи. По этой технической выборке нельзя судить о доле ошибок в реальных работах. |
 
-No real-cohort checkpoint accuracy or improvement in learning has been established. A forecast should prompt a conversation. [Evidence, limits and evaluation plan](docs/research.md)
+Точность прогноза РК на реальной группе и влияние системы на обучение пока не установлены. Прогноз служит поводом обсудить трудности. [Разбор результатов и план проверки](docs/research.md)
 
-A focused local run passed **89 tests** covering scenarios such as course separation, assignment drafts and review states. The technical checks do not measure forecast accuracy.
+В локальном прогоне прошли **89 целевых тестов**, в том числе на разделение курсов, черновики заданий и состояния проверок. Это проверка поведения системы. Она не измеряет точность прогноза.
 
-## 15 · Product Roadmap
+## 15 · План развития
 
-Clarify ambiguous assessment cases, agree on outcome timing, then run a permissioned pilot on a later cohort. Evaluate teacher workload and student understanding before extending to more courses. [Proposed milestones](docs/roadmap.md)
+Уточнить спорные случаи оценивания, согласовать сроки фиксации результатов, затем провести пилот на следующем потоке с необходимыми разрешениями. Перед расширением на другие дисциплины оценить нагрузку преподавателей и понятность рекомендаций. [Предлагаемые этапы](docs/roadmap.md)
 
-## 16 · Technology Stack
+## 16 · Технологии
 
-| Layer | Technologies |
+| Компонент | Технологии |
 | --- | --- |
-| Research application | Python, FastAPI, Jinja, SQLite, SQLAlchemy, Alembic |
-| Assessment and analysis | MySQL, pandas, NumPy, scikit-learn, pytest |
-| Independent demo | HTML, CSS, JavaScript, inline SVG |
+| Исследовательское приложение | Python, FastAPI, Jinja, SQLite, SQLAlchemy, Alembic |
+| Проверка и анализ | MySQL, pandas, NumPy, scikit-learn, pytest |
+| Самостоятельное демо | HTML, CSS, JavaScript, встроенная SVG-графика |
 
-## 17 · Demo & Screenshots
+## 17 · Демонстрация и снимки экрана
 
-The original screens below use a synthetic group and fixture responses. The independent English and Russian walkthrough runs locally without credentials, a server or installation. All forecasts and support labels in it are fictional.
+Интерфейс приложения снят с синтетической группой и тестовыми результатами проверок. Независимый сценарий на русском языке работает локально без регистрации, сервера и установки зависимостей. Значения прогнозов и категории риска в нём вымышлены.
 
-[Sign-in](assets/screenshots/login.png) · [Assignment upload](assets/screenshots/assignment.png) · [Check summary](assets/screenshots/review.png) · [Reviewed result](assets/screenshots/result.png) · [Weekly trend](assets/screenshots/progress.png) · [Student profile](assets/screenshots/detail.png) · [Offline demo preview](assets/demo/walkthrough.png) · [How to run the demo](docs/publishing.md)
+[Вход](assets/screenshots/login.png) · [Сдача задания](assets/screenshots/assignment.png) · [Проверка](assets/screenshots/review.png) · [Результат](assets/screenshots/result.png) · [Динамика](assets/screenshots/progress.png) · [Карточка студента](assets/screenshots/detail.png) · [Вид демо](assets/demo/walkthrough.png) · [Как открыть демо](docs/publishing.md)
 
-## 18 · Source Code Availability
+## 18 · Доступность исходного кода
 
-The source code is private due to ongoing academic research. This repository provides a public overview of the product, its functionality, research methodology, and an interactive demonstration using synthetic data.
+Исходный код исследовательского приложения остаётся закрытым на время научной работы. Этот репозиторий знакомит с продуктом, его функциями и общим подходом к исследованию. Интерактивная демонстрация использует синтетические данные.

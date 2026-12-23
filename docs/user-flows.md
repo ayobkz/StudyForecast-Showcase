@@ -1,18 +1,18 @@
-[StudyForecast](../README.md) · [Open the local demo](../demo/index.html)
+[StudyForecast](../README.md) · [Как запустить демо](publishing.md) · [Файл демо](../demo/index.html)
 
-# Walkthrough | Two views of one decision
+# Одно решение глазами студента и преподавателя
 
-Download the archive, extract it and open `demo/index.html`. The repository file viewer may show the HTML source. The download runs offline in a browser. Use **RU** for the Russian interface.
+Скачайте архив, распакуйте его и откройте `demo/index.html` в браузере. На странице файла GitHub может показать исходный текст HTML. Скачанная демонстрация работает без интернета.
 
-1. **Student → Open assignment.** The first example has already been submitted. Its score is pending. Read the requirement to include courses with no registrations.
-2. **Review as instructor → Return for revision.** Inspect the missed case and the scripted hint. The instructor can instead approve or enter a mark from 0 to 100.
-3. **View as student.** Change the example to LEFT JOIN and resubmit. The first decision stays in the history.
-4. **Review as instructor → Approve.** The simulated check now passes. Switch back to the student and view progress. Compare the final mark with the fixed estimate issued before the exercise.
-5. **Instructor → Group → Priority.** Select a student and inspect the recent marks, observed skills and example support action. The queue is illustrative. The only editable assignment belongs to Student 01.
-6. **Reset** restores the original group and attempt.
+1. **Студент → Открыть задание.** Первый пример уже сдан и ждёт решения. В условии важно сохранить курсы, на которые никто не записался.
+2. **Проверить как преподаватель → Вернуть на доработку.** Посмотрите, какой случай пропущен, и прочитайте шаблонную подсказку. Можно также утвердить предложенный балл или ввести свой от 0 до 100.
+3. **Посмотреть как студент.** Выберите `LEFT JOIN` и нажмите **Сдать повторно**. Первое решение остаётся в истории.
+4. **Проверить как преподаватель → Утвердить.** Исправленный пример проходит имитацию проверки. Нажмите **Посмотреть как студент → К результатам**. Сравните итоговую оценку с прогнозом, который был зафиксирован до задания.
+5. **Преподаватель → Группа → Приоритет.** Выберите студента и изучите его последние оценки, навыки и предлагаемую помощь. Группы условные. В демо можно изменить только работу студента 01.
+6. **Сброс** восстанавливает исходную группу и первую попытку.
 
-## How this maps to the application
+## Как это связано с приложением
 
-The research product supports files, version history, checks for prepared tasks and instructor review. The walkthrough replaces file submission with a choice between two examples. The check result, guidance, student histories, support categories and forecasts are scripted. Its English and Russian wording and compact mobile layout were created for this portfolio.
+Исследовательское приложение поддерживает сдачу файлов, историю версий, проверку подготовленных заданий и решение преподавателя. В демо вместо загрузки файла предлагаются два варианта решения. Результаты проверок, подсказки, история студентов, категории поддержки и прогнозы заданы сценарием. Русские подписи и компактная мобильная вёрстка подготовлены для портфолио.
 
-In the real workflow, a teacher can review an optional explanation before sharing it. A technical failure or insufficient history can leave a result unavailable. Neither is represented by an automatic zero.
+В приложении преподаватель может проверить предложенное объяснение до его отправки студенту. При техническом сбое или недостаточной истории результат может остаться неизвестным. В таких случаях ноль автоматически не выставляется.
