@@ -1,4 +1,4 @@
-[StudyForecast](../README.md) · [Пошаговый сценарий](user-flows.md)
+[StudyForecast](../README.md) · [Пример проверки работы](user-flows.md)
 
 # Как по еженедельным заданиям понять, кому нужна помощь
 
